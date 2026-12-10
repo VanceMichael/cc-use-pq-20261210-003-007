@@ -8,6 +8,7 @@
     "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
     "test": "npm run build && node --test dist/tests/*.test.js",
     "acceptance": "npm run build && node dist/examples/acceptance.js",
+    "acceptance:day": "npm run build && node dist/examples/day-acceptance.js",
     "counter": "node dist/src/main.js"
   },
   "devDependencies": {"@types/node": "22.15.3", "typescript": "5.8.3"}

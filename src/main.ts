@@ -20,6 +20,21 @@ const usage = [
   'verify WITNESS',
   'movements FROM THROUGH POLICY COUNTER PACKET…',
   'discovery MINUTE POLICY ITEM PACKET…',
+  'day init STATE --counter C --day DAY --minute M [--policy FILE]',
+  'day add STATE PATH…',
+  'day ingest STATE [--max-batches N] [--retry-failed]',
+  'day resume STATE [--full]',
+  'day status STATE [--full]',
+  'day report STATE [--full]',
+  'day run STATE --counter C --day DAY --minute M [--policy FILE] PACKET_OR_DIR… [--full]',
+  'day retry STATE [--path PATH]… [--all-failed]',
+  'day quarantine STATE PATH | day include STATE PATH',
+  'day propose STATE ITEM REQUEST [--minute M]',
+  'day decisions STATE',
+  'day issues STATE [--limit N]',
+  'day cert STATE [CERT_OUTPUT]',
+  'day verify-cert CERT [--state STATE] [--sources DIR]',
+  'review --state STATE --counter C --day DAY --minute M [--policy FILE] PACKET_OR_DIR…',
 ];
 
 function parseMinute(raw: string | undefined, label = 'minute'): number {
@@ -46,6 +61,14 @@ async function inputs(paths: string[]) {
 export async function execute(command: string | undefined, args: string[]): Promise<unknown> {
   if (!command || command === 'help' || command === '--help') {
     return { usage };
+  }
+  if (command === 'day') {
+    const { executeDay } = await import('./review/cli.js');
+    return executeDay(args);
+  }
+  if (command === 'review') {
+    const { executeReviewAlias } = await import('./review/cli.js');
+    return executeReviewAlias(args);
   }
   if (command === 'pack') {
     fields(args, 4, usage[0]!);
